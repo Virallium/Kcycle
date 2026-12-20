@@ -1,0 +1,11 @@
+{% extends "rest_framework/base.html" %}
+{% load static %}
+
+{% block style %}
+  {{ block.super }}
+  <link rel="stylesheet" type="text/css" href="{% static 'css/kcycle.css' %}">
+{% endblock %}
+
+{% block branding %}
+  <a class="navbar-brand" rel="nofollow" href="{% url 'admin:index' %}">K-Cycle API</a>
+{% endblock %}

@@ -1,0 +1,294 @@
+:root {
+  --kcycle-primary: #8b3a62;
+  --kcycle-primary-dark: #6f2b4c;
+  --kcycle-primary-soft: #f8edf3;
+  --kcycle-accent: #d98bb2;
+  --kcycle-ink: #2f2630;
+  --kcycle-muted: #746a73;
+  --kcycle-border: #e4d9df;
+  --kcycle-background: #faf8f9;
+  --kcycle-surface: #ffffff;
+  --kcycle-success: #2f7d69;
+  --kcycle-danger: #b64a5a;
+  --kcycle-radius: 10px;
+  --kcycle-shadow: 0 8px 24px rgba(79, 46, 62, 0.08);
+  --kcycle-font-size: 15px;
+  --kcycle-line-height: 1.55;
+}
+
+html {
+  font-size: var(--kcycle-font-size);
+}
+
+body,
+.body,
+input,
+textarea,
+select,
+button {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  color: var(--kcycle-ink);
+  line-height: var(--kcycle-line-height);
+}
+
+a {
+  color: var(--kcycle-primary);
+}
+
+a:hover,
+a:focus {
+  color: var(--kcycle-primary-dark);
+}
+
+/* Django administration */
+#header {
+  min-height: 64px;
+  background: var(--kcycle-primary);
+  color: #fff;
+}
+
+#header a,
+#header a:visited {
+  color: #fff;
+}
+
+#branding {
+  height: auto;
+  display: flex;
+  align-items: center;
+}
+
+#branding h1,
+#site-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#site-name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.kcycle-brand-mark {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--kcycle-primary);
+  font-size: 1.05rem;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(47, 38, 48, 0.12);
+}
+
+#nav-sidebar,
+.main {
+  background: var(--kcycle-background);
+}
+
+#nav-sidebar {
+  border-right: 1px solid var(--kcycle-border);
+}
+
+.module {
+  border: 1px solid var(--kcycle-border);
+  border-radius: var(--kcycle-radius);
+  box-shadow: var(--kcycle-shadow);
+  overflow: hidden;
+}
+
+.module caption,
+.module h2,
+.inline-group h2 {
+  background: var(--kcycle-primary);
+  color: #fff;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.module thead th {
+  background: var(--kcycle-primary-soft);
+  color: var(--kcycle-primary-dark);
+}
+
+.row1,
+.row2 {
+  background: var(--kcycle-surface);
+}
+
+.row2 {
+  background: #fdfbfd;
+}
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+.object-tools a,
+.button.default,
+input.default,
+.submit-row input.default {
+  min-height: 36px;
+  border: 1px solid var(--kcycle-primary);
+  border-radius: 7px;
+  background: var(--kcycle-primary);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button.default,
+input.default,
+.submit-row input.default,
+input[type="submit"].default {
+  background: var(--kcycle-primary);
+  color: #fff;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+.submit-row input:hover,
+.object-tools a:hover {
+  background: var(--kcycle-primary-dark);
+  color: #fff;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+textarea,
+select,
+.vTextField,
+.vLargeTextField,
+.vIntegerField {
+  border: 1px solid var(--kcycle-border);
+  border-radius: 7px;
+  background: var(--kcycle-surface);
+  font-size: 0.95rem;
+  color: var(--kcycle-ink);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--kcycle-accent);
+  box-shadow: 0 0 0 3px rgba(217, 139, 178, 0.18);
+}
+
+.help,
+.quiet,
+.addlink,
+.changelink,
+.deletelink {
+  color: var(--kcycle-muted);
+  font-size: 0.875rem;
+}
+
+.messagelist .success {
+  background: var(--kcycle-success);
+}
+
+.messagelist .error {
+  background: var(--kcycle-danger);
+}
+
+/* DRF browsable API */
+.navbar-inverse,
+.navbar {
+  background: var(--kcycle-primary);
+  border: 0;
+  border-radius: 0;
+}
+
+.navbar-inverse .navbar-brand,
+.navbar-inverse .navbar-nav > li > a,
+.navbar-brand {
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.navbar-inverse .navbar-brand:hover,
+.navbar-inverse .navbar-brand:focus,
+.navbar-inverse .navbar-nav > li > a:hover {
+  color: #fff;
+}
+
+.body,
+.wrapper,
+.container {
+  background: var(--kcycle-background);
+}
+
+.container > .breadcrumb {
+  margin-top: 18px;
+  border: 1px solid var(--kcycle-border);
+  border-radius: var(--kcycle-radius);
+  background: var(--kcycle-surface);
+}
+
+#content {
+  border: 1px solid var(--kcycle-border);
+  border-radius: var(--kcycle-radius);
+  background: var(--kcycle-surface);
+  box-shadow: var(--kcycle-shadow);
+}
+
+#content .page-header {
+  border-bottom: 1px solid var(--kcycle-border);
+}
+
+#content h1 {
+  color: var(--kcycle-primary-dark);
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.request-info pre,
+.response-info pre,
+.prettyprint {
+  border: 1px solid var(--kcycle-border);
+  border-radius: 8px;
+  background: #fffafd;
+  color: var(--kcycle-ink);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.btn-primary,
+.btn-primary:visited {
+  border-color: var(--kcycle-primary);
+  background: var(--kcycle-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  border-color: var(--kcycle-primary-dark);
+  background: var(--kcycle-primary-dark);
+  color: #fff;
+}
+
+.form-control,
+.tab-content,
+.well {
+  border-color: var(--kcycle-border);
+  border-radius: 8px;
+  color: var(--kcycle-ink);
+}
+
+.form-control:focus {
+  border-color: var(--kcycle-accent);
+  box-shadow: 0 0 0 3px rgba(217, 139, 178, 0.18);
+}

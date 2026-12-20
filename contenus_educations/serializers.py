@@ -8,10 +8,25 @@ class ContenuEducatifSerializer(serializers.ModelSerializer):
     class Meta:
         model = ContenuEducatif
         fields = (
-            'id', 'title', 'description', 'video', 'photo', 'created_at',
-            'updated_at', 'categorie', 'categorie_nom',
+            'id', 'title', 'description', 'video', 'photo', 'miniature',
+            'created_at', 'updated_at', 'categorie', 'categorie_nom',
         )
         read_only_fields = ('id', 'created_at', 'updated_at', 'categorie_nom')
+
+    def validate(self, attrs):
+        # Pour une modification partielle, on part des valeurs déjà enregistrées.
+        current = self.instance
+        def value(name):
+            return attrs[name] if name in attrs else getattr(current, name, None)
+
+        errors = {}
+        if value('video') and value('photo'):
+            errors['photo'] = "Publiez une vidéo ou une photo, pas les deux."
+        if value('video') and not value('miniature'):
+            errors['miniature'] = "Une miniature est obligatoire quand on publie une vidéo."
+        if errors:
+            raise serializers.ValidationError(errors)
+        return attrs
 
 
 class CategorieSerializer(serializers.ModelSerializer):

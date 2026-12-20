@@ -21,6 +21,10 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.staticfiles.urls import staticfiles_urlpatterns
 
+admin.site.site_header = "K-Cycle administration"
+admin.site.site_title = "K-Cycle"
+admin.site.index_title = "Tableau de bord"
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('authentification_api.urls')),
