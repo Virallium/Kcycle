@@ -14,7 +14,7 @@ class Categorie(models.Model):
 # On teste « est NULL » ET « est vide » : un champ fichier vide peut être
 # stocké de l'une ou l'autre façon.
 HAS_VIDEO = models.Q(video__isnull=False) & ~models.Q(video='')
-
+HAS_PHOTO = models.Q(photo__isnull=False) & ~models.Q(photo='')
 HAS_MINIATURE = models.Q(miniature__isnull=False) & ~models.Q(miniature='')
 
 
@@ -28,8 +28,9 @@ class ContenuEducatif(models.Model):
     title = models.CharField(max_length=100)
     description = models.TextField()
     video = models.FileField(upload_to='contenus_educations_videos/', null=True, blank=True)
+    photo = models.ImageField(upload_to='contenus_educations_photos/', null=True, blank=True)
     miniature = models.ImageField(
-        upload_to='contenus_educatifs_miature_video/',
+        upload_to='contenus_educatifs_miature_video',
         null=True,
         blank=True,
         help_text="Obligatoire si une vidéo est ajoutée.",
@@ -41,7 +42,7 @@ class ContenuEducatif(models.Model):
     class Meta:
         constraints = [
             models.CheckConstraint(
-                condition=~(HAS_VIDEO),
+                condition=~(HAS_VIDEO & HAS_PHOTO),
                 name='contenu_video_ou_photo',
             ),
             models.CheckConstraint(
