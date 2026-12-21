@@ -14,6 +14,7 @@ class Categorie(models.Model):
 # On teste « est NULL » ET « est vide » : un champ fichier vide peut être
 # stocké de l'une ou l'autre façon.
 HAS_VIDEO = models.Q(video__isnull=False) & ~models.Q(video='')
+
 HAS_MINIATURE = models.Q(miniature__isnull=False) & ~models.Q(miniature='')
 
 
@@ -39,6 +40,10 @@ class ContenuEducatif(models.Model):
 
     class Meta:
         constraints = [
+            models.CheckConstraint(
+                condition=~(HAS_VIDEO),
+                name='contenu_video_ou_photo',
+            ),
             models.CheckConstraint(
                 condition=~HAS_VIDEO | HAS_MINIATURE,
                 name='contenu_video_exige_miniature',
