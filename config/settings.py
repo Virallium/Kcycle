@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'suivi_regles',
     'rest_framework',
     'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist', 
     'corsheaders',
 ]
 
@@ -171,18 +172,27 @@ CORS_ALLOWED_ORIGINS = [
 # En dev, je peux aussi mettre CORS_ALLOW_ALL_ORIGINS = True temporairement
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
-    ),
-    'DEFAULT_PERMISSION_CLASSES': (
-        'rest_framework.permissions.IsAuthenticated',
-    ),
+    # ... garde tes réglages existants (DEFAULT_AUTHENTICATION_CLASSES JWT, etc.) et ajoute :
+    'DEFAULT_THROTTLE_RATES': {
+        'login': '10/min',      # anti force brute
+        'register': '5/min',
+        'password': '5/min',
+    },
+}
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=30),
+    'ROTATE_REFRESH_TOKENS': True,        # un nouveau refresh à chaque renouvellement
+    'BLACKLIST_AFTER_ROTATION': True,     # l'ancien refresh devient inutilisable
+    'UPDATE_LAST_LOGIN': True,
 }
 
-SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
-}
+AUTH_PASSWORD_VALIDATORS = [
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator', 'OPTIONS': {'min_length': 8}},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+]
 CSRF_TRUSTED_ORIGINS = [
     "https://kcycle-production.up.railway.app",
 ]
