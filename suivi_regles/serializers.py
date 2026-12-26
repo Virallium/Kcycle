@@ -8,7 +8,7 @@ class CycleMenstruelSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CycleMenstruel
-        fields = ('id', 'user', 'duree_cycle', 'ovulation_date', 'commentaire')
+        fields = '__all__'
         read_only_fields = ('id',)
 
 
@@ -17,7 +17,7 @@ class RessentirSymptomeSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = RessentirSymptome
-        fields = ('id', 'menstruation', 'symptome', 'symptome_nom', 'intensite')
+        fields = '__all__'
         read_only_fields = ('id', 'symptome_nom')
 
     def validate_menstruation(self, menstruation):
@@ -38,14 +38,7 @@ class MenstruationSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Menstruation
-        fields = (
-            'id',
-            'cycle',
-            'date_debut',
-            'date_fin',
-            'estimation_prochaine_menstruation',
-            'symptomes',
-        )
+        fields ='__all__'
         read_only_fields = ('id', 'symptomes')
 
     def validate_cycle(self, cycle):

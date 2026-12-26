@@ -8,6 +8,7 @@ from rest_framework_simplejwt.views import (
 
 from .views import ProfileViewSet, RegistrationView
 
+
 app_name = 'authentification_api'
 
 router = DefaultRouter()
