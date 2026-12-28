@@ -25,7 +25,7 @@ class Partenaire(models.Model):
     nom_structure = models.CharField('Nom de la structure', max_length=100, default='K-Cycle')
     type_structure = models.CharField('Type de structure', max_length=20,
                                       choices=TypeStructure.choices)
-    email = models.EmailField('Email du partenaire', unique=True, default='contact@kitokodevwork.com')
+    email = models.EmailField('Email du partenaire', unique=True)
     contact = models.CharField('Contact (téléphone)', max_length=20)
     statut = models.CharField(max_length=12, choices=Statut.choices,
                               default=Statut.EN_ATTENTE)
