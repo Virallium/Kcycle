@@ -172,11 +172,16 @@ CORS_ALLOWED_ORIGINS = [
 # En dev, je peux aussi mettre CORS_ALLOW_ALL_ORIGINS = True temporairement
 
 REST_FRAMEWORK = {
-    # ... garde tes réglages existants (DEFAULT_AUTHENTICATION_CLASSES JWT, etc.) et ajoute :
-    'DEFAULT_THROTTLE_RATES': {
-        'login': '10/min',      # anti force brute
-        'register': '5/min',
-        'password': '5/min',
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+    "DEFAULT_PERMISSION_CLASSES": (
+        "rest_framework.permissions.IsAuthenticated",
+    ),
+    "DEFAULT_THROTTLE_RATES": {
+        "login": "10/min",
+        "register": "5/min",
+        "password": "5/min",
     },
 }
 SIMPLE_JWT = {

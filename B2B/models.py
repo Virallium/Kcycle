@@ -1,33 +1,87 @@
+from django.contrib.auth.models import Group, User
 from django.db import models
-from django.contrib.auth.models import User
+from django.db.models import F, Q
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 from django.utils import timezone
 
-class Partenaires(models.Model):
-    types_choices=(
-        ('ONG','ONG'),
-        ('ASBL','ASBL')
-    )
-    Nom_structure=models.CharField(max_length=100, verbose_name='Nom de la structure')
-    type_structure=models.CharField(max_length=100, verbose_name='type de structure', choices=types_choices)
-    email = models.EmailField(max_length=200, verbose_name="Email du partenaire")
-    contact = models.CharField(max_length=20, verbose_name="Contact partenaire")
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    
+
+class Partenaire(models.Model):
+    class TypeStructure(models.TextChoices):
+        ECOLE = 'ecole', 'École'
+        UNIVERSITE = 'universite', 'Université'
+        HOPITAL = 'hopital', 'Hôpital'
+        RECHERCHE = 'recherche', 'Centre de recherche'
+        ASBL = 'asbl', 'ASBL'
+        ONG = 'ong', 'ONG'
+
+    class Statut(models.TextChoices):
+        EN_ATTENTE = 'en_attente', 'En attente'
+        VALIDE = 'valide', 'Validé'
+        REFUSE = 'refuse', 'Refusé'
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE,
+                                related_name='partenaire')
+    nom_structure = models.CharField('Nom de la structure', max_length=100)
+    type_structure = models.CharField('Type de structure', max_length=20,
+                                      choices=TypeStructure.choices)
+    email = models.EmailField('Email du partenaire', unique=True)
+    contact = models.CharField('Contact (téléphone)', max_length=20)
+    statut = models.CharField(max_length=12, choices=Statut.choices,
+                              default=Statut.EN_ATTENTE)
+    cree_le = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Partenaire'
+        ordering = ['-cree_le']
+
     def __str__(self):
-        return f"Partenaire {self.id} - {self.Nom_structure} - {self.type_structure} "
-    
+        return f'{self.nom_structure} ({self.get_type_structure_display()})'
+
+
+@receiver(post_save, sender=Partenaire)
+def sync_group(sender, instance, **kwargs):
+    group, _ = Group.objects.get_or_create(name='Partenaire')
+    if instance.statut == Partenaire.Statut.VALIDE:
+        instance.user.groups.add(group)
+    else:
+        instance.user.groups.remove(group)
+
+
 class Programme(models.Model):
-    nom=models.CharField(max_length=100, verbose_name="nom programme")
+    nom = models.CharField('Nom du programme', max_length=100, unique=True)
     description = models.TextField()
-    
+    actif = models.BooleanField(default=True)
+    cree_le = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['nom']
+
     def __str__(self):
-        return f"Programme {self.id} - {self.nom}"
-   
-class Sponsorisation(models.Model):    
+        return self.nom
+
+
+class Sponsorisation(models.Model):
+    partenaire = models.ForeignKey(Partenaire, on_delete=models.CASCADE,
+                                   related_name='sponsorisations')
+    programme = models.ForeignKey(Programme, on_delete=models.PROTECT,
+                                  related_name='sponsorisations')
     date_debut = models.DateField(default=timezone.localdate)
-    date_fin= models.DateField(auto_now=False, auto_now_add=False)
-    partenaire=models.ForeignKey(Partenaires, on_delete=models.CASCADE)
-    programme=models.ForeignKey(Programme,on_delete=models.CASCADE)
-    
+    date_fin = models.DateField()
+    montant_usd = models.DecimalField('Montant (USD)', max_digits=10,
+                                      decimal_places=2, null=True, blank=True)
+    kits_prevus = models.PositiveIntegerField('Kits prévus', default=0)
+
+    class Meta:
+        ordering = ['-date_debut']
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(date_fin__gte=F('date_debut')),
+                name='sponsorisation_dates_valides'),
+            models.UniqueConstraint(
+                fields=['partenaire', 'programme', 'date_debut'],
+                name='sponsorisation_unique'),
+        ]
+
     def __str__(self):
-        return f"Sponsorisation - {self.id} - {self.partenaire} -{self.programme}"
+        return f'{self.partenaire} → {self.programme}'

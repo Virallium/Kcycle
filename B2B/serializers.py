@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Programme, Partenaires, Sponsorisation
+from .models import Programme, Partenaire, Sponsorisation
 
 class ProgrammeSerializer(serializers.ModelSerializer):
     class Meta:
@@ -11,7 +11,7 @@ class ProgrammeSerializer(serializers.ModelSerializer):
 
 class PartenairesSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Partenaires
+        model = Partenaire
         fields = ('id', 'Nom_structure', 'type_structure', 'email', 'contact', 'user')
         read_only_fields = ('id', 'user')
 
