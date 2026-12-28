@@ -22,14 +22,14 @@ class Partenaire(models.Model):
 
     user = models.OneToOneField(User, on_delete=models.CASCADE,
                                 related_name='partenaire')
-    nom_structure = models.CharField('Nom de la structure', max_length=100)
+    nom_structure = models.CharField('Nom de la structure', max_length=100, default='K-Cycle')
     type_structure = models.CharField('Type de structure', max_length=20,
                                       choices=TypeStructure.choices)
-    email = models.EmailField('Email du partenaire', unique=True)
+    email = models.EmailField('Email du partenaire', unique=True, default='contact@kitokodevwork.com')
     contact = models.CharField('Contact (téléphone)', max_length=20)
     statut = models.CharField(max_length=12, choices=Statut.choices,
                               default=Statut.EN_ATTENTE)
-    cree_le = models.DateTimeField(auto_now_add=True)
+    cree_le = models.DateTimeField(auto_now_add=True, null=True, blank=True)
 
     class Meta:
         verbose_name = 'Partenaire'
@@ -49,8 +49,8 @@ def sync_group(sender, instance, **kwargs):
 
 
 class Programme(models.Model):
-    nom = models.CharField('Nom du programme', max_length=100, unique=True)
-    description = models.TextField()
+    nom = models.CharField('Nom du programme', max_length=100, unique=True, default='KDW')
+    description = models.TextField(default='Edunia education est un program educationnel pour ')
     actif = models.BooleanField(default=True)
     cree_le = models.DateTimeField(auto_now_add=True)
 
