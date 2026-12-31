@@ -156,19 +156,23 @@ MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media/'
 
 
-
 # Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+# En local : l'e-mail s'affiche dans le terminal (rien n'est envoyé).
+EMAIL_BACKEND = os.environ.get(
+    'EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = os.environ.get(
+    'DEFAULT_FROM_EMAIL', 'K-Cycle <no-reply@kitokodevwork.com>')
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
 
 # CORS — pour autoriser Flutter à appeler mon API
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",  # pour mes tests web
+    "http://127.0.0.1:8085",  # pour mes tests web
 ]
 # En dev, je peux aussi mettre CORS_ALLOW_ALL_ORIGINS = True temporairement
 

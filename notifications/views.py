@@ -12,13 +12,16 @@ class ReceptionViewSet(viewsets.ReadOnlyModelViewSet):
 	permission_classes = (IsAuthenticated,)
 
 	def get_queryset(self):
-		return Reception.objects.filter(user=self.request.user).select_related(
-			'notification'
-		)
+		return (Reception.objects.filter(user=self.request.user)
+				.select_related('notification')
+				.order_by('-Date_reception'))          # les plus récentes d'abord
 
-	@action(detail=True, methods=('post',), url_path='mark-read')
-	def mark_read(self, request, pk=None):
-		reception = self.get_object()
-		reception.is_read = True
-		reception.save(update_fields=('is_read',))
-		return Response(self.get_serializer(reception).data, status=status.HTTP_200_OK)
+	@action(detail=False, methods=('get',), url_path='unread-count')
+	def unread_count(self, request):
+		n = Reception.objects.filter(user=request.user, is_read=False).count()
+		return Response({'count': n})
+
+	@action(detail=False, methods=('post',), url_path='mark-all-read')
+	def mark_all_read(self, request):
+		Reception.objects.filter(user=request.user, is_read=False).update(is_read=True)
+		return Response(status=status.HTTP_204_NO_CONTENT)
