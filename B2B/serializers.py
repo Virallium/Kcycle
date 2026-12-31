@@ -12,8 +12,9 @@ class ProgrammeSerializer(serializers.ModelSerializer):
 class PartenairesSerializer(serializers.ModelSerializer):
     class Meta:
         model = Partenaire
-        fields = ('id', 'nom_structure', 'type_structure', 'email', 'contact', 'user')
-        read_only_fields = ('id', 'user')
+        fields = ('id', 'nom_structure', 'type_structure', 'email', 'contact',
+                  'statut', 'user')
+        read_only_fields = ('id', 'user', 'statut')   # le demandeur ne peut pas se valider
 
 
 class SponsorisationSerializer(serializers.ModelSerializer):
